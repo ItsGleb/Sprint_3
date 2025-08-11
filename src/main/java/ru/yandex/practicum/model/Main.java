@@ -28,7 +28,7 @@ public class Main {
         System.out.println(animalFarm.countedAnimals());
         HashSet<String> nameSet = new HashSet<>();
         System.out.println("hasSet table = "+animalFarm.uniqueNames());
-
+        System.out.println(animalFarm.toString());
     }
 
 }

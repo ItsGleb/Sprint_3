@@ -66,4 +66,32 @@ public class AnimalFarm {
        }
         return animalName;
     }
+
+    public void addAnimal(Animal animal, String name){
+        farmAnimals.add(animal.name()+" "+name.trim());
+    }
+    public void addAnimal(Animal animal){
+        farmAnimals.add(animal.name()+" "+"N");
+    }
+    public void addAnimal(String name){
+        farmAnimals.add(NOT_DEFINED+" "+name);
+    }
+
+    @Override
+    public String toString(){
+        StringBuilder sb = new StringBuilder();
+        for(String pet:farmAnimals) {
+            String[] parts = pet.split(" ");
+
+            try {
+                Animal animal = Animal.valueOf(parts[0].toUpperCase());
+                sb.append(animal).append(" ");
+                sb.append(parts[1]).append("\n");
+            } catch (IllegalArgumentException exception) {
+                System.out.println("Please correct string " + parts[0].toUpperCase() + ". Incorrect input data.");
+            }
+
+        }
+        return sb.toString();
+    }
 }
